@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1% Key Stick — 設定ツール</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- Header with actual open-top sleeve + green PCB miniature SVG -->
+    <header class="header">
+      <div class="brand">
+        <div class="stick-card">
+          <svg class="stick-svg" viewBox="0 0 136 46" width="136" height="46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- 3D-printed sleeve outer body (color swaps with filament picker!) -->
+            <rect id="svgSleeveBody" x="2" y="4" width="98" height="38" rx="7" fill="#e64545" stroke="#242b3b" stroke-width="2.2" />
+            <!-- Right-offset triangular strap hole on rear tail -->
+            <polygon points="8,11 8,33 20,33" fill="#e9edf4" stroke="#242b3b" stroke-width="1.8" stroke-linejoin="round" />
+            <!-- Green PCB visible through open-top sleeve window -->
+            <rect x="24" y="8" width="76" height="30" rx="2" fill="#1e7c4d" stroke="#242b3b" stroke-width="1.6" />
+            <!-- USB-A tongue extending right out of sleeve -->
+            <rect x="99" y="9" width="34" height="28" rx="2.5" fill="#1e7c4d" stroke="#242b3b" stroke-width="2" />
+            <!-- 4 Gold USB-A edge pads -->
+            <rect x="105" y="12.5" width="22" height="3.1" rx="0.8" fill="#f4b824" />
+            <rect x="108" y="18.2" width="19" height="3.1" rx="0.8" fill="#f4b824" />
+            <rect x="108" y="23.9" width="19" height="3.1" rx="0.8" fill="#f4b824" />
+            <rect x="105" y="29.6" width="22" height="3.1" rx="0.8" fill="#f4b824" />
+            <!-- SW1 10x10mm full-skirt 3D-printed cap (same filament color as sleeve!) -->
+            <rect id="svgCapBody" x="27" y="11" width="24" height="24" rx="4.5" fill="#e64545" stroke="#242b3b" stroke-width="2" />
+            <rect x="31" y="15" width="16" height="16" rx="2.5" fill="#ffffff" fill-opacity="0.22" stroke="#242b3b" stroke-opacity="0.32" stroke-width="1.1" />
+            <!-- D1 Red LED (live communication indicator!) -->
+            <rect x="56" y="19.5" width="7" height="7" rx="1.5" fill="#f4f6fa" stroke="#242b3b" stroke-width="1.3" />
+            <circle cx="59.5" cy="23" r="2.2" class="svg-led" id="headerLed" />
+            <!-- CH552G SOP-16 MCU -->
+            <rect x="69" y="14.5" width="23" height="17" rx="2" fill="#2c3345" stroke="#181d29" stroke-width="1.2" />
+            <circle cx="73.5" cy="18.5" r="1.4" fill="#ff5a5a" />
+          </svg>
+          <!-- Filament color switcher (sleeve + switch cap together) -->
+          <div class="color-dots" role="group" aria-label="スリーブ・キャップカラー切替">
+            <button type="button" class="color-dot active" data-sleeve="#e64545" style="--dot:#e64545" title="レッド"></button>
+            <button type="button" class="color-dot" data-sleeve="#f4b824" style="--dot:#f4b824" title="イエロー"></button>
+            <button type="button" class="color-dot" data-sleeve="#2d74da" style="--dot:#2d74da" title="ブルー"></button>
+            <button type="button" class="color-dot" data-sleeve="#209c64" style="--dot:#209c64" title="グリーン"></button>
+            <button type="button" class="color-dot" data-sleeve="#f27424" style="--dot:#f27424" title="オレンジ"></button>
+            <button type="button" class="color-dot" data-sleeve="#f0f3f8" style="--dot:#f0f3f8" title="ホワイト"></button>
+          </div>
+        </div>
+
+        <div class="brand-text">
+          <div class="title-row">
+            <h1>1% Key Stick</h1>
+            <span class="version-pill" id="fwBadge" hidden>FW v--</span>
+          </div>
+          <p class="subtitle">1キー USB マクロキー設定ツール</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Unsupported Browser Notice -->
+    <section class="alert alert-warn" id="unsupportedBanner" hidden>
+      <div class="alert-title">このブラウザは WebHID に非対応です</div>
+      <p>
+        設定の変更には <strong>PC 版 Google Chrome</strong> または <strong>Microsoft Edge</strong> をご使用ください。
+      </p>
+      <p class="alert-note">
+        ※ 入力機能自体はスマホ＋OTG変換でもそのまま動作します。
+      </p>
+    </section>
+
+    <!-- Connection Bar -->
+    <section class="card connection-card">
+      <div class="connection-info">
+        <span class="status-dot" id="statusDot"></span>
+        <div>
+          <div class="status-text" id="statusText">未接続</div>
+          <div class="status-sub" id="statusSub">USB ポートに挿して接続してください</div>
+        </div>
+      </div>
+      <div class="connection-actions">
+        <button type="button" class="btn btn-primary" id="btnConnect">接続する</button>
+        <button type="button" class="btn btn-secondary" id="btnDisconnect" hidden>切断</button>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <main id="editorSection" class="editor-grid" aria-disabled="true">
+      <!-- Left: Text & Settings -->
+      <section class="card main-card">
+        <div class="card-header">
+          <h2>登録テキスト</h2>
+          <span class="byte-badge" id="totalByteBadge">0 / 123 B</span>
+        </div>
+
+        <!-- Shared 123-byte Meter -->
+        <div class="meter-wrap">
+          <div class="meter-track">
+            <div class="meter-bar meter-slot1" id="meterSlot1" style="width: 0%"></div>
+            <div class="meter-bar meter-slot2" id="meterSlot2" style="width: 0%"></div>
+          </div>
+          <div class="meter-legend">
+            <span><i class="swatch swatch-1"></i>短押し <strong id="slot1Bytes">0</strong> B</span>
+            <span><i class="swatch swatch-2"></i>長押し <strong id="slot2Bytes">0</strong> B</span>
+            <span class="meter-remain" id="remainBytes">残り 123 B</span>
+          </div>
+        </div>
+
+        <!-- Slot 1 -->
+        <div class="field">
+          <div class="field-label-row">
+            <label for="slot1Input"><span class="tag tag-green">短押し</span> Slot 1</label>
+            <span class="field-hint">半角英数・記号・改行対応</span>
+          </div>
+          <textarea
+            id="slot1Input"
+            rows="3"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="例: your.name@example.com"
+            disabled
+          ></textarea>
+          <div class="field-error" id="slot1Error" hidden></div>
+        </div>
+
+        <!-- Slot 2 -->
+        <div class="field">
+          <div class="field-label-row">
+            <label for="slot2Input"><span class="tag tag-red">長押し</span> Slot 2（0.75秒）</label>
+            <span class="field-hint">空欄にすると短押しが即座に入力されます</span>
+          </div>
+          <textarea
+            id="slot2Input"
+            rows="3"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="例: https://example.com/profile"
+            disabled
+          ></textarea>
+          <div class="field-error" id="slot2Error" hidden></div>
+        </div>
+
+        <!-- Keyboard Layout Selector -->
+        <div class="field">
+          <span class="field-label-standalone">キーボード配列</span>
+          <div class="radio-grid">
+            <label class="radio-card">
+              <input type="radio" name="layout" value="0" checked disabled />
+              <div class="radio-body">
+                <strong>JIS 配列</strong>
+                <span>日本語キーボード PC 向け</span>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="layout" value="1" disabled />
+              <div class="radio-body">
+                <strong>US 配列・スマホ</strong>
+                <span>英語配列 / Android・iOS</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Typing Speed Selector -->
+        <div class="field">
+          <span class="field-label-standalone">入力スピード</span>
+          <div class="radio-grid">
+            <label class="radio-card">
+              <input type="radio" name="speed" value="0" checked disabled />
+              <div class="radio-body">
+                <strong>低速（タイプライター風）</strong>
+                <span>195ms/文字・LED点滅</span>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="speed" value="2" disabled />
+              <div class="radio-body">
+                <strong>高速（実用）</strong>
+                <span>20ms/文字・入力中点灯</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Save Bar -->
+        <div class="actions-row">
+          <button type="button" class="btn btn-primary btn-lg" id="btnSave" disabled>
+            デバイスに保存
+          </button>
+          <button type="button" class="btn btn-secondary" id="btnReload" disabled>
+            再読み込み
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Test & Maintenance -->
+      <div class="side-column">
+        <section class="card">
+          <div class="card-header">
+            <h2>テスト入力</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnClearTest">クリア</button>
+          </div>
+          <p class="card-desc">
+            保存後にここをクリックして本体のボタンを押し、記号（<code>@</code> <code>_</code> <code>/</code> 等）が正しく入力されるか確認できます。
+          </p>
+          <textarea
+            id="testInput"
+            class="test-box"
+            rows="6"
+            spellcheck="false"
+            placeholder="クリックして本体のボタンを押してください"
+          ></textarea>
+        </section>
+
+        <section class="card tool-card">
+          <details class="advanced-details">
+            <summary>メンテナンス・詳細</summary>
+            <div class="advanced-body">
+              <p class="card-desc">
+                設定の初期化やファームウェア更新時に使用します。
+              </p>
+              <div class="advanced-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnFactoryReset" disabled>
+                  初期値にリセット
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" id="btnBootloader" disabled>
+                  ブートローダー起動
+                </button>
+              </div>
+              <div class="log-box-wrap">
+                <div class="log-header">
+                  <span>通信ログ</span>
+                  <button type="button" class="btn btn-ghost btn-xs" id="btnClearLog">クリア</button>
+                </div>
+                <pre class="log-box" id="commLog">待機中...</pre>
+              </div>
+            </div>
+          </details>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>1% Key Stick · CH552G USB HID</span>
+    </footer>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

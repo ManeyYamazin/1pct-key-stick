@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.swp
+.vscode/
+.idea/
+
+# Arduino / SDCC build artifacts
+firmware/**/build/
+*.hex
+*.ihx
+*.bin
+*.elf
+*.map
+*.lst
+*.rel
+*.rst
+*.sym
+*.asm
+*.lk
+*.mem
+
+# 3D Slicer temporary exports
+*.gcode
+*.gcode.3mf
+
+# Compiler depfiles & local cap fit-test STL variants
+*.d
+cad/stl/1pct_switch_cap_[0-9][0-9][0-9].stl
