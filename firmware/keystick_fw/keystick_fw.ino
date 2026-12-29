@@ -74,7 +74,7 @@
 // ---------------------------------------------------------------------------
 #define DEFAULT_FLAGS       LAYOUT_JIS
 static __code const char DEFAULT_SLOT1[] = "1% Key Stick - hello@example.com\n";
-static __code const char DEFAULT_SLOT2[] = "https://example.github.io/1pct-key-stick/\n";
+static __code const char DEFAULT_SLOT2[] = "https://maneyyamazin.github.io/1pct-key-stick/\n";
 
 // ---------------------------------------------------------------------------
 // WebHID 64-Byte Protocol Commands (Interface 1, Usage Page 0xFF00 / Usage 0x01)

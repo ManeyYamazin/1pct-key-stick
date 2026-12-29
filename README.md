@@ -12,7 +12,7 @@
 * **ドライバレス動作（Composite HID）**：
   * **Interface 0**：標準 Boot Keyboard（Windows / macOS / Linux / Android / iOS）
   * **Interface 1**：Vendor WebHID（`Usage Page 0xFF00 / Usage 0x01`、64B 固定長）
-* **ブラウザから自由に書き換え**：専用 WebHID 設定サイト（PC 版 Chrome / Edge）で、Slot 1（短押し）・Slot 2（長押し 0.75秒）の合計 **123 bytes**、**JIS / US 配列**、および **入力スピード（低速タイプライター風・LED同期点滅 / 高速実用モード）** を自由に書き換え可能
+* **ブラウザから自由に書き換え**：専用 WebHID 設定サイト（[https://maneyyamazin.github.io/1pct-key-stick/](https://maneyyamazin.github.io/1pct-key-stick/) / PC 版 Chrome・Edge）で、Slot 1（短押し）・Slot 2（長押し 0.75秒）の合計 **123 bytes**、**JIS / US 配列**、および **入力スピード（低速タイプライター風・LED同期点滅 / 高速実用モード）** を自由に書き換え可能
 * **DIY 3Dプリント周辺パーツ**：0.2mm ノズル用 1 枚単位リフローステンシル、クリームハンダ専用ヘラ、PETG 超薄型保護スリーブ（`0.40 mm` USB 当て板＆三角ストラップホール一体）、フルスカート型スイッチキャップまで一式を同梱
 
 ---
