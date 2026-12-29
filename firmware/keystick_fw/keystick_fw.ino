@@ -73,7 +73,7 @@
 //   Constraint: strlen(DEFAULT_SLOT1) + strlen(DEFAULT_SLOT2) <= 123
 // ---------------------------------------------------------------------------
 #define DEFAULT_FLAGS       LAYOUT_JIS
-static __code const char DEFAULT_SLOT1[] = "1% Key Stick - hello@example.com\n";
+static __code const char DEFAULT_SLOT1[] = "Hello, 1% Key Stick!\n";
 static __code const char DEFAULT_SLOT2[] = "https://maneyyamazin.github.io/1pct-key-stick/\n";
 
 // ---------------------------------------------------------------------------
