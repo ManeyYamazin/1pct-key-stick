@@ -3,7 +3,19 @@
 名刺代わりに配布できる、超小型・超低コストの **1ボタン USB Type-A 直挿し電子名刺マクロキー（通称：USBハンコ）**。  
 100% フルサイズキーボードの約 1%（1キー）になぞらえ、PC やスマホ（＋OTG変換）へサッと挿して押すだけで登録文字列を自動入力します。
 
-![CAD Mechanical Fit Overview](docs/images/cad_fit_overlay.png)
+![1% Key Stick 8 Color Lineup](docs/images/product_lineup.jpg)
+
+## 製品写真・動作デモ
+
+| 表面（Top / スリーブ＆キャップ装着） | 裏面（Bottom / シルク専用窓） |
+| :---: | :---: |
+| ![Product Front](docs/images/product_front.jpg) | ![Product Back](docs/images/product_back.jpg) |
+
+<p align="center">
+  <img src="docs/images/demo_typing.gif" width="320" alt="1% Key Stick 動作デモ（タイプライター風自動入力＋LED同期点滅）" />
+  <br />
+  <sub>PC の USB ポートに挿してボタンを押すだけで、LED 点滅とともに登録文字列を自動入力</sub>
+</p>
 
 ## 主な特徴
 
@@ -73,9 +85,11 @@
 
 ---
 
-## ハードウェアプレビュー（7×2 マウスバイトパネル）
+## ハードウェア・CAD プレビュー
 
-| 表面（Top） | 裏面（Bottom） |
+![CAD Mechanical Fit Overview](docs/images/cad_fit_overlay.png)
+
+| 表面（Top / 7×2 マウスバイトパネル） | 裏面（Bottom） |
 | :---: | :---: |
 | ![PCB Top](docs/images/pcb_mousebite_top.png) | ![PCB Bottom](docs/images/pcb_mousebite_bottom.png) |
 
